@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gayatri Kamdar | Analytics, Strategy & Product Portfolio</title>
+    <meta name="description" content="Portfolio of Gayatri Kamdar showcasing projects in Data Science, Machine Learning, Product Strategy, and Business Operations.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: hsl(222, 47%, 11%);
+            --card-bg: hsla(223, 47%, 16%, 0.65);
+            --card-border: hsla(217, 30%, 30%, 0.4);
+            --accent-color: hsl(199, 89%, 48%);
+            --accent-hover: hsl(199, 95%, 40%);
+            --text-primary: hsl(210, 40%, 98%);
+            --text-secondary: hsl(215, 20%, 75%);
+            --gradient-1: linear-gradient(135deg, hsl(199, 89%, 48%) 0%, hsl(262, 83%, 58%) 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            backdrop-filter: blur(12px);
+            background-color: hsla(222, 47%, 11%, 0.7);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        #hero {
+            padding: 180px 0 100px 0;
+            background: radial-gradient(circle at 80% 20%, hsla(199, 89%, 48%, 0.12) 0%, transparent 60%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background: hsla(199, 89%, 48%, 0.12);
+            color: var(--accent-color);
+            border: 1px solid hsla(199, 89%, 48%, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 650px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 178, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(0, 178, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: hsla(210, 40%, 98%, 0.05);
+            border-color: var(--text-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 80px 0;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-name {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: hsla(215, 20%, 30%, 0.3);
+            border: 1px solid hsla(215, 20%, 30%, 0.5);
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link svg {
+            margin-left: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--accent-color);
+        }
+
+        .project-link:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--card-border);
+            top: 0;
+            bottom: 0;
+            left: 20px;
+        }
+
+        .timeline-item {
+            padding: 0 0 3rem 50px;
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 3px solid var(--accent-color);
+            left: 14px;
+            top: 4px;
+            z-index: 10;
+        }
+
+        .timeline-item.current::after {
+            border-color: hsl(145, 80%, 45%);
+            background: hsl(145, 80%, 45%);
+            box-shadow: 0 0 10px hsl(145, 80%, 45%);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .job-company {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .job-company.current-badge {
+            color: hsl(145, 80%, 45%);
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: hsla(215, 20%, 30%, 0.25);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .job-desc {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .job-desc li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-desc li::before {
+            content: '•';
+            position: absolute;
+            color: var(--accent-color);
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Resume Preview Area */
+        .resume-preview-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .resume-preview-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resume-preview-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--card-border);
+            background-color: hsla(222, 47%, 8%, 0.9);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer strong {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* simple mobile design */
+            }
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .job-date {
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo-text" id="nav-logo">GK</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" id="nav-hero-lnk">Home</a></li>
+                    <li><a href="#projects" id="nav-proj-lnk">Projects</a></li>
+                    <li><a href="#experience" id="nav-exp-lnk">Experience</a></li>
+                    <li><a href="#resume" id="nav-res-lnk">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <div class="badge" id="hero-badge">Available for Work</div>
+            <h1 class="hero-title" id="main-heading">Hi, I'm <span>Gayatri Kamdar</span><br>Analytics, Strategy & AI Operations Specialist</h1>
+            <p class="hero-subtitle" id="main-desc">
+                Data-driven product builder and researcher specializing in Machine Learning development, time-series forecasting, quantitative modeling, and agentic AI pipelines.
+            </p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary" id="btn-view-projects">View Projects</a>
+                <a href="#resume" class="btn btn-secondary" id="btn-view-resume">View Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title" id="sec-proj-title">Featured Projects</h2>
+            <div class="project-grid">
+                
+                <!-- Project 1: Roommate Matching -->
+                <div class="project-card" id="card-roommate">
+                    <div>
+                        <div class="project-tag">Artificial Intelligence</div>
+                        <h3 class="project-name">Roommate Matching System</h3>
+                        <p class="project-desc">
+                            A complete matchmaking web portal using K-means clustering and BERT embeddings to predict compatibility based on lifestyle parameters and text descriptions.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">BERT NLP</span>
+                            <span class="tech-tag">scikit-learn</span>
+                        </div>
+                        <a href="./Roommate-Matching-System/" class="btn btn-secondary btn-group" style="width: 100%;" id="lnk-roommate">
+                            Explore Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Tesla Stock Forecasting -->
+                <div class="project-card" id="card-tesla">
+                    <div>
+                        <div class="project-tag">Data Science</div>
+                        <h3 class="project-name">Tesla Stock Prediction</h3>
+                        <p class="project-desc">
+                            Time-series forecasting models using Facebook Prophet, achieving minimal error margins (~15% MAE/RMSE) on historical stock price datasets.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Prophet</span>
+                            <span class="tech-tag">Time Series</span>
+                            <span class="tech-tag">Jupyter</span>
+                        </div>
+                        <a href="./Tesla-Stock-Prediction/" class="btn btn-secondary btn-group" style="width: 100%;" id="lnk-tesla">
+                            Explore Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Financial Debt Models -->
+                <div class="project-card" id="card-finance">
+                    <div>
+                        <div class="project-tag">Quantitative Strategy</div>
+                        <h3 class="project-name">Financial Scenario Modeling</h3>
+                        <p class="project-desc">
+                            Decision-support spreadsheets and analysis tools simulating scenarios to optimize loan structures and decrease interest expenses.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Excel</span>
+                            <span class="tech-tag">Scenario Manager</span>
+                            <span class="tech-tag">Financial Analytics</span>
+                        </div>
+                        <a href="./Financial-Debt-Models/" class="btn btn-secondary btn-group" style="width: 100%;" id="lnk-finance">
+                            Explore Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Resume Builder -->
+                <div class="project-card" id="card-resume-builder">
+                    <div>
+                        <div class="project-tag">Software Automation</div>
+                        <h3 class="project-name">Dynamic Resume Compiler</h3>
+                        <p class="project-desc">
+                            A ReportLab-powered python tool that automates PDF building for high-quality, single-page, ATS-optimized professional resumes.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">ReportLab</span>
+                            <span class="tech-tag">Automation</span>
+                        </div>
+                        <a href="./Resume-Builder/" class="btn btn-secondary btn-group" style="width: 100%;" id="lnk-resume-builder">
+                            Explore Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Jobber Agent System -->
+                <div class="project-card" id="card-jobber">
+                    <div>
+                        <div class="project-tag">Agentic AI</div>
+                        <h3 class="project-name">Jobber Browser Agent</h3>
+                        <p class="project-desc">
+                            An autonomous AI agent using Playwright for automated browser interactions, DOM tree parsing, and multi-turn planning.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Playwright</span>
+                            <span class="tech-tag">AI Planning</span>
+                            <span class="tech-tag">WebVoyager</span>
+                        </div>
+                        <a href="./Jobber-Agent-System/" class="btn btn-secondary btn-group" style="width: 100%;" id="lnk-jobber">
+                            Explore Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title" id="sec-exp-title">Professional Journey</h2>
+            <div class="timeline">
+                
+                <!-- Expansion Strategist -->
+                <div class="timeline-item current" id="exp-strategist">
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">Expansion Strategist</span>
+                            <span class="job-company current-badge"> • scale100x.ai</span>
+                        </div>
+                        <span class="job-date">Jun 2025 – Present</span>
+                    </div>
+                    <ul class="job-desc">
+                        <li>Formulate data-backed market expansion and growth frameworks to spot high-value client opportunities.</li>
+                        <li>Interface with cross-functional leadership to support business design, improve resource allocation, and execute launch workflows.</li>
+                    </ul>
+                </div>
+
+                <!-- Roommate Matching Venture -->
+                <div class="timeline-item" id="exp-roommate">
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">AI Roommate Platform Lead</span>
+                            <span class="job-company"> • Independent Venture</span>
+                        </div>
+                        <span class="job-date">2026 – Present</span>
+                    </div>
+                    <ul class="job-desc">
+                        <li>Designed and deployed an end-to-end roommate matching pipeline addressing compatibility challenges in shared housing.</li>
+                        <li>Constructed a sentiment and text representation parser using pre-trained BERT embeddings for similarity matching.</li>
+                    </ul>
+                </div>
+
+                <!-- Indhaan Internship -->
+                <div class="timeline-item" id="exp-indhaan">
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">Data Analytics Intern</span>
+                            <span class="job-company"> • Indhaan</span>
+                        </div>
+                        <span class="job-date">Jan 2025 – May 2025</span>
+                    </div>
+                    <ul class="job-desc">
+                        <li>Constructed 3 scenario models analyzing debt schedules, reducing repayment periods and interest burdens.</li>
+                        <li>Leveraged demographic variables to build customer segments, increasing personalization accuracy.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+        <div class="container">
+            <h2 class="section-title" id="sec-res-title">Curriculum Vitae</h2>
+            <div class="resume-preview-box" id="res-box">
+                <h3>Structured Resume (ATS-Optimized)</h3>
+                <p>My compiled professional resume has been updated to include my current role as an Expansion Strategist.</p>
+                <div class="btn-group" style="justify-content: center;">
+                    <a href="./Gayatri_Kamdar_Resume.pdf" class="btn btn-primary" download id="btn-download-pdf">
+                        Download Resume PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <strong>Gayatri Kamdar</strong>. Crafted using clean HTML & CSS. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

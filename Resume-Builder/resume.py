@@ -89,21 +89,21 @@ def create_resume(output_filename="Gayatri_Kamdar_Resume.pdf"):
     styles.add(ParagraphStyle(
         name='BulletText',
         fontName='Helvetica',
-        fontSize=9,
-        leading=12.2,
+        fontSize=8.5,
+        leading=11.5,
         textColor=TEXT_COLOR,
         leftIndent=10,
         firstLineIndent=-10,
-        spaceAfter=1.0
+        spaceAfter=0.8
     ))
     
     styles.add(ParagraphStyle(
         name='Body',
         fontName='Helvetica',
-        fontSize=9,
-        leading=12.2,
+        fontSize=8.5,
+        leading=11.5,
         textColor=TEXT_COLOR,
-        spaceAfter=1.0
+        spaceAfter=0.8
     ))
 
     # Helper function for Section Dividers
@@ -181,9 +181,19 @@ def create_resume(output_filename="Gayatri_Kamdar_Resume.pdf"):
     story.append(Spacer(1, 1.2))
 
     # ==========================================
-    # PROFESSIONAL INTERNSHIPS
+    # PROFESSIONAL EXPERIENCE & INTERNSHIPS
     # ==========================================
-    add_section_header("Professional Internships")
+    add_section_header("Professional Experience & Internships")
+    
+    # Current Job
+    add_item_heading("<b>Expansion Strategist</b> -- scale100x.ai", "Jun 2025 &ndash; Present")
+    expansion_bullets = [
+        "Develop and execute strategic market expansion plans, utilizing data analytics to identify high-potential growth segments.",
+        "Collaborate closely with cross-functional leadership to support business design, improve resource allocation, and execute launch workflows."
+    ]
+    for bullet in expansion_bullets:
+        story.append(Paragraph(f"&bull; {bullet}", styles['BulletText']))
+    story.append(Spacer(1, 0.8))
     
     # Internship 1
     add_item_heading("<b>Data Analytics Intern</b> -- Indhaan", "Jan 2025 &ndash; May 2025")
