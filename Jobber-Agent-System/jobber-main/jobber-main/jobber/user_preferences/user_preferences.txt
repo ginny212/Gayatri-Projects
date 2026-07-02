@@ -1,0 +1,26 @@
+Personal Info:
+First Name: Gayatri
+Last Name: Kamdar
+Date of birth: 
+Pronouns: She/Her
+
+Email: 
+Expeted Salary: 
+Occupation: Data Scientist
+Address: 
+Phone Number: 
+LinkedIn - 
+
+
+Here are some of my preferences:
+Shopping Preferences: www.amazon.com
+Favorite news source: 
+Favorite flight booking site to use with every flight related query: https://www.google.com/travel/flights
+Resume File to Upload Path = /Users/gayatrikamdar/Downloads/Applications/Gayatri_Kamdar
+My best project - AI-based Roommate Matching System using Machine Learning
+
+
+I am comfortable commuting to office.
+I have experience in Data Science, Machine Learning, Python, AI Model Development.
+I have work authorization for working in India.
+I have experience in data analysis, model development, and AI systems.

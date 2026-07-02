@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Results - Mumbai Roommate Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="/static/style.css" rel="stylesheet"/>
+  
+  <style>
+    /* Styling System Tailored to Mockup Design */
+    *, ::before, ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Noto Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bebas-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* Background Geometric Neon Glow Decoration */
+    .neon-glow-dot {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .cyan-glow {
+      background-color: #00F0FF;
+      box-shadow: 0 0 35px #00F0FF, 0 0 70px #00F0FF;
+    }
+
+    .pink-glow {
+      background-color: #FF006E;
+      box-shadow: 0 0 35px #FF006E, 0 0 70px #FF006E;
+    }
+
+    /* SVGs rotated cube decorations in background */
+    .floating-decor {
+      position: absolute;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Header Nav Styling */
+    header {
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #111;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-item {
+      color: #888888;
+      font-size: 22px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      position: relative;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: #00F0FF;
+      box-shadow: 0 0 10px #00F0FF;
+    }
+
+    /* Main Container Grid layout */
+    .main-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 50px 80px;
+      position: relative;
+    }
+
+    /* Custom Filter Box container */
+    .filter-box {
+      border: 2px solid #1A1A1A;
+      background-color: #050505;
+      padding: 24px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+      border-radius: 4px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-label {
+      color: #888;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Range Slider Styling */
+    .range-slider-container {
+      display: flex;
+      flex-direction: column;
+      width: 250px;
+    }
+
+    .slider-track {
+      height: 4px;
+      background: #333;
+      position: relative;
+      border-radius: 2px;
+    }
+
+    .slider-fill {
+      position: absolute;
+      left: 15%;
+      right: 40%;
+      height: 100%;
+      background: #00F0FF;
+      box-shadow: 0 0 8px #00F0FF;
+    }
+
+    .slider-thumb {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: -5px;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+      cursor: pointer;
+    }
+
+    .slider-val-box {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* Chip Styling */
+    .locality-chips {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #1C1C1E;
+      color: #FFF;
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .chip.active {
+      background: #000;
+      border-color: #00F0FF;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    }
+
+    .chip-add {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1C1C1E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* Dropdown Selection style */
+    .select-dropdown {
+      background: #000;
+      border: 1px solid #1A1A1A;
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 140px;
+    }
+
+    /* Main Grid Structure: 2 Columns */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 50px;
+      position: relative;
+    }
+
+    /* 2x2 Grid of Roommate Cards */
+    .matches-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    /* Premium Roommate Card with Neon Glow Double Border */
+    .roommate-card-wrapper {
+      position: relative;
+      padding: 3px;
+      background: linear-gradient(135deg, #FF006E 0%, #8338EC 40%, #00F0FF 100%);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .roommate-card {
+      background-color: #0A0A0B;
+      border-radius: 10px;
+      padding: 30px 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-photo-box {
+      width: 100%;
+      height: 220px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      border: 1px solid #222;
+    }
+
+    .card-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-details-box {
+      position: relative;
+      flex-grow: 1;
+    }
+
+    /* Circular SVG compatibility badge in card */
+    .match-percent-circle {
+      position: absolute;
+      top: -15px;
+      right: 0;
+      width: 75px;
+      height: 75px;
+      background: #000;
+      border-radius: 50%;
+      border: 3px solid #00F0FF;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .match-percent-circle span.pct {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .match-percent-circle span.lbl {
+      font-size: 10px;
+      color: #00F0FF;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .roommate-name {
+      font-size: 38px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .roommate-tagline {
+      color: #00F0FF;
+      font-size: 16px;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-top: 4px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    /* Attributes Grid inside card */
+    .attributes-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px 10px;
+      margin-bottom: 30px;
+    }
+
+    .attribute-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .attr-label {
+      color: #666;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .attr-val {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .attr-icon-val {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .attr-icon-val span.icon {
+      font-size: 16px;
+    }
+
+    /* Action button with gorgeous violet-pink gradient */
+    .btn-action {
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(90deg, #FF006E 0%, #8338EC 100%);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: scale(1.02);
+      opacity: 0.95;
+    }
+
+    /* Sidebar Content */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 45px;
+    }
+
+    .sidebar-section-title {
+      font-size: 24px;
+      color: #ffffff;
+      border-bottom: 2px solid #FF006E;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Sidebar Match previews style */
+    .sidebar-match-previews {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mini-match-card {
+      background: #0A0A0B;
+      border: 1px solid #1A1A1A;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mini-match-card:hover {
+      border-color: #00F0FF;
+      transform: translateX(5px);
+    }
+
+    .mini-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #222;
+      background-color: #ffffff;
+    }
+
+    .mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mini-name {
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .mini-subtitle {
+      color: #00F0FF;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Recently Active Section style */
+    .recently-active-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .active-user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .active-user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid #333;
+      background-color: #ffffff;
+    }
+
+    .active-user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .active-user-info {
+      flex-grow: 1;
+    }
+
+    .active-user-name {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .active-user-tag {
+      color: #00F0FF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .active-time {
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* verified apartments section at bottom */
+    .apartments-section {
+      margin-top: 90px;
+    }
+
+    .apartments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .apartment-card {
+      background: #0A0A0B;
+      border: 1px solid #1A1A1A;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .apartment-card:hover {
+      border-color: #FFD60A;
+      transform: translateY(-5px);
+    }
+
+    .apartment-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      border-bottom: 1px solid #1A1A1A;
+    }
+
+    .apartment-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .apartment-details {
+      padding: 20px;
+    }
+
+    .apartment-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .apartment-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* Massive Dark Theme Footer */
+    footer {
+      background-color: #000000;
+      border-top: 1px solid #1A1A1A;
+      padding: 80px 80px 40px;
+      margin-top: 100px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 80px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand {
+      font-size: 48px;
+      color: #fff;
+    }
+
+    .footer-links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .footer-link {
+      color: #888;
+      font-size: 18px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: 1px solid #222;
+    }
+
+    .social-icon-btn:hover {
+      background-color: #333;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1A1A1A;
+      padding-top: 30px;
+      text-align: center;
+      color: #444;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Responsive Auto-Sizing & Mobile Optimization */
+    @media (max-width: 1024px) {
+      header {
+        padding: 0 30px;
+      }
+      .main-container {
+        padding: 40px 30px;
+      }
+      .filter-box {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: 20px;
+        gap: 20px;
+      }
+      .results-layout-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+      }
+      .header-nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .main-container {
+        padding: 20px 15px;
+      }
+      .matches-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .details-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .amenities-list {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background decorative element wireframe cubes / glows -->
+  <div class="neon-glow-dot cyan-glow" style="top: 120px; left: 320px;"></div>
+  <div class="neon-glow-dot pink-glow" style="top: 500px; right: 80px;"></div>
+  <div class="neon-glow-dot cyan-glow" style="bottom: 450px; left: 100px;"></div>
+
+  <svg class="floating-decor" style="top: 80px; right: 280px;" width="50" height="50" viewBox="0 0 50 50" fill="none" stroke="#FFD60A" stroke-width="2">
+    <path d="M25 5 L45 35 L5 35 Z"/>
+  </svg>
+  <svg class="floating-decor" style="top: 380px; left: 40px;" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FF006E" stroke-width="2">
+    <rect x="10" y="10" width="40" height="40" transform="rotate(15 30 30)"/>
+  </svg>
+  <svg class="floating-decor" style="bottom: 350px; right: 120px;" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#00F0FF" stroke-width="2">
+    <circle cx="30" cy="30" r="20"/>
+  </svg>
+
+  <!-- Header Section -->
+  <header>
+    <div class="bebas-font" style="font-size: 48px; color: #ffffff;">MUMBAI ROOMMATES</div>
+    <div class="header-nav">
+      <a href="/" class="nav-item bebas-font">Home</a>
+      <a href="/profile" class="nav-item bebas-font active">Find Roommates</a>
+      <a href="#" class="nav-item bebas-font">Post Listing</a>
+      <a href="#" class="nav-item bebas-font">Safety Tips</a>
+      <a href="#" class="nav-item bebas-font">Messages</a>
+    </div>
+    <!-- Profile picture avatar placeholder -->
+    <div style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #00F0FF; overflow:hidden; background-color: #ffffff;">
+      <img src="/static/avatar_anjali.png" style="width: 100%; height: 100%; object-fit: cover;" alt="user profile"/>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    
+    <!-- Title -->
+    <div style="position: relative; display: inline-block; margin-bottom: 40px;">
+      <h1 class="bebas-font" style="font-size: 85px; line-height: 1;">YOUR MATCHES</h1>
+      {% if compatibility %}
+      <div style="margin-top: 10px; font-size: 20px; color: #888;">
+        Compatibility Score: <span style="color: {% if compatibility.is_compatible %}#00F0FF{% else %}#FFD60A{% endif %}; font-weight: 700;">{{ "%.1f"|format(compatibility.compatibility_score * 100) }}%</span>
+        &nbsp;·&nbsp; Confidence: <span style="color: #fff;">{{ "%.1f"|format(compatibility.confidence * 100) }}%</span>
+        &nbsp;·&nbsp; <span style="color: {% if compatibility.is_compatible %}#00F0FF{% else %}#FFD60A{% endif %};">{% if compatibility.is_compatible %}High Compatibility{% else %}Moderate Compatibility{% endif %}</span>
+      </div>
+      {% endif %}
+      <div class="neon-glow-dot cyan-glow" style="top: 20px; right: -30px; width: 10px; height: 10px;"></div>
+    </div>
+
+    <!-- Filter Control Panel -->
+    <div class="filter-box">
+      <div class="filter-group">
+        <span class="filter-label">Budget</span>
+        <div class="range-slider-container">
+          <div class="slider-track">
+            <div class="slider-fill"></div>
+            <div class="slider-thumb" style="left: 15%;"></div>
+            <div class="slider-thumb" style="left: 60%;"></div>
+          </div>
+          <div class="slider-val-box">
+            <span style="color: #666;">₹10K</span>
+            <span style="color: #FFD60A; font-weight: 600;">₹15,000 - ₹23,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Locality</span>
+        <div class="locality-chips">
+          <div class="chip active">Bandra</div>
+          <div class="chip">Andheri</div>
+          <div class="chip">Powai</div>
+          <div class="chip-add">+</div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Gender</span>
+        <div class="select-dropdown">
+          <span>Male</span>
+          <span style="color: #00F0FF; margin-left: 10px;">▼</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Lifestyle</span>
+        <div class="select-dropdown">
+          <span>Woody</span>
+          <span style="color: #00F0FF; margin-left: 10px;">▼</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column (Main matching cards grid) -->
+      <div class="matches-cards-grid">
+
+        {% if matches %}
+          {% for match in matches | sort(attribute='similarity_score', reverse=True) %}
+          <div class="roommate-card-wrapper">
+            <div class="roommate-card">
+              <div class="card-details-box" style="padding-top: 20px;">
+                <div class="match-percent-circle">
+                  <span class="pct">{{ "%.0f"|format(match.similarity_score * 100) }}%</span>
+                  <span class="lbl">MATCH</span>
+                </div>
+                <h3 class="bebas-font roommate-name">Match #{{ loop.index }}</h3>
+                <div class="roommate-tagline">{{ match.location }}</div>
+                <div class="attributes-table">
+                  <div class="attribute-item">
+                    <span class="attr-label">Budget</span>
+                    <span class="attr-val">{{ match.rent_budget }}</span>
+                  </div>
+                  <div class="attribute-item">
+                    <span class="attr-label">Location</span>
+                    <span class="attr-val">{{ match.location }}</span>
+                  </div>
+                  <div class="attribute-item">
+                    <span class="attr-label">Lifestyle Score</span>
+                    <span class="attr-val">{{ "%.2f"|format(match.lifestyle_score) }}</span>
+                  </div>
+                  <div class="attribute-item" style="grid-column: span 3;">
+                    <span class="attr-label">Compatibility</span>
+                    <span class="attr-val" style="color: {% if match.similarity_score >= 0.8 %}#00F0FF{% elif match.similarity_score >= 0.7 %}#FFD60A{% else %}#FF006E{% endif %};">{{ "%.1f"|format(match.similarity_score * 100) }}% — {% if match.similarity_score >= 0.8 %}High Match{% elif match.similarity_score >= 0.7 %}Good Match{% else %}Moderate Match{% endif %}</span>
+                  </div>
+                </div>
+                <button class="btn-action bebas-font">REQUEST CONNECTION</button>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div style="grid-column: span 2; text-align: center; padding: 60px 0;">
+            <p style="color: #888; font-size: 24px;">No matches found. <a href="/profile" style="color: #00F0FF;">Try again</a></p>
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Right Column (Sidebar) -->
+      <div class="sidebar">
+        
+        <!-- New & Relevant Matches Section -->
+        <div>
+          <h4 class="bebas-font sidebar-section-title">New & Relevant Matches</h4>
+          <div class="sidebar-match-previews">
+            {% if matches %}
+              {% for match in matches[:3] | sort(attribute='similarity_score', reverse=True) %}
+              <div class="mini-match-card">
+                <div>
+                  <h5 class="mini-name">Match #{{ loop.index }}</h5>
+                  <span class="mini-subtitle">{{ match.location }} &middot; {{ "%.0f"|format(match.similarity_score * 100) }}% match</span>
+                </div>
+              </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Recently Active Section -->
+        <div>
+          <h4 class="bebas-font sidebar-section-title">Recently Active</h4>
+          <div class="recently-active-list">
+            
+            <div class="active-user-item">
+              <div class="active-user-avatar">
+                <img src="/static/avatar_anjali.png" alt="Anjali K."/>
+              </div>
+              <div class="active-user-info">
+                <h5 class="active-user-name">Anjali K.</h5>
+                <span class="active-user-tag">6 ROOMMATES</span>
+              </div>
+              <span class="active-time">5 hours ago</span>
+            </div>
+
+            <div class="active-user-item">
+              <div class="active-user-avatar">
+                <img src="/static/avatar_rohan.png" alt="Rohan S."/>
+              </div>
+              <div class="active-user-info">
+                <h5 class="active-user-name">Rohan S.</h5>
+                <span class="active-user-tag">6 ROOMMATES</span>
+              </div>
+              <span class="active-time">3 hours ago</span>
+            </div>
+
+            <div class="active-user-item">
+              <div class="active-user-avatar">
+                <img src="/static/avatar_vikram.png" alt="Vikram J."/>
+              </div>
+              <div class="active-user-info">
+                <h5 class="active-user-name">Vikram J.</h5>
+                <span class="active-user-tag">6 ROOMMATES</span>
+              </div>
+              <span class="active-time">3 hours ago</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Verified Apartments Section -->
+    <div class="apartments-section">
+      <h2 class="bebas-font" style="font-size: 55px; border-bottom: 2px solid #00F0FF; padding-bottom: 10px; margin-bottom: 30px;">VERIFIED APARTMENTS IN HIGH-MATCH AREAS</h2>
+      <div class="apartments-grid">
+        
+        <!-- Apartment 1 -->
+        <div class="apartment-card">
+          <div class="apartment-image">
+            <img src="/static/apt_1.png" alt="Bandra Cozy Apartment"/>
+          </div>
+          <div class="apartment-details">
+            <h4 class="apartment-title">Cozy Bandra Apartment</h4>
+            <div class="apartment-meta">
+              <span>Bandra West</span>
+              <span style="color: #FFD60A; font-weight:700;">₹18,000 / month</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartment 2 -->
+        <div class="apartment-card">
+          <div class="apartment-image">
+            <img src="/static/apt_2.png" alt="Powai Modern Room"/>
+          </div>
+          <div class="apartment-details">
+            <h4 class="apartment-title">Powai High-rise Studio</h4>
+            <div class="apartment-meta">
+              <span>Powai Lake</span>
+              <span style="color: #FFD60A; font-weight:700;">₹22,000 / month</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartment 3 -->
+        <div class="apartment-card">
+          <div class="apartment-image">
+            <img src="/static/apt_3.png" alt="Andheri Premium Room"/>
+          </div>
+          <div class="apartment-details">
+            <h4 class="apartment-title">Andheri Smart Living Space</h4>
+            <div class="apartment-meta">
+              <span>Andheri West</span>
+              <span style="color: #FFD60A; font-weight:700;">₹16,000 / month</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <h2 class="bebas-font footer-brand">MUMBAI<br/>ROOMMATES</h2>
+      </div>
+      <div class="footer-links-grid">
+        <a href="/profile" class="footer-link">Find Roommates</a>
+        <a href="#" class="footer-link">Post Listing</a>
+        <a href="#" class="footer-link">Safety Tips</a>
+        <a href="#" class="footer-link">About Us</a>
+      </div>
+      <div>
+        <div class="footer-socials">
+          <div class="social-icon-btn">𝕏</div>
+          <div class="social-icon-btn">📸</div>
+          <div class="social-icon-btn">facebook</div>
+          <div class="social-icon-btn">in</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 MUMBAI ROOMMATE FINDER - YOUR TRUSTED PLATFORM
+    </div>
+  </footer>
+
+</body>
+</html>

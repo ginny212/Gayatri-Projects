@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Dashboard - Mumbai Roommate Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="/static/style.css" rel="stylesheet"/>
+  <style>
+    *, ::before, ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Noto Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bebas-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* Glow Elements */
+    .neon-glow-dot {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .cyan-glow {
+      background-color: #00F0FF;
+      box-shadow: 0 0 35px #00F0FF, 0 0 70px #00F0FF;
+    }
+
+    .pink-glow {
+      background-color: #FF006E;
+      box-shadow: 0 0 35px #FF006E, 0 0 70px #FF006E;
+    }
+
+    /* Header Nav */
+    header {
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #111;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-item {
+      color: #888888;
+      font-size: 22px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #ffffff;
+    }
+
+    /* Dashboard Shell */
+    .dashboard-viewport {
+      flex: 1;
+      max-width: 1200px;
+      width: 90%;
+      margin: 40px auto 100px; /* buffer for bottom navbar */
+      position: relative;
+      z-index: 10;
+    }
+
+    .panel-section {
+      display: none;
+    }
+
+    .panel-section.active {
+      display: block;
+      animation: tabFade 0.35s ease-in-out;
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 75px;
+      background-color: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #1A1A1A;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 500;
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      color: #555;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 80px;
+      height: 100%;
+    }
+
+    .nav-tab-btn i {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .nav-tab-btn span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .nav-tab-btn.active {
+      color: #00F0FF;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    /* ==========================================================================
+       PANEL 1: SWIPING DECK (HOME)
+       ========================================================================== */
+    .swipe-view-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+
+    /* Tinder Card Deck Container */
+    .card-deck {
+      position: relative;
+      width: 380px;
+      height: 540px;
+      margin-bottom: 25px;
+      z-index: 10;
+    }
+
+    /* Interactive Swipe Card */
+    .swipe-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0A0A0B;
+      border: 2px solid #1C1C1E;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      transform-origin: 50% 90%;
+      transition: transform 0.1s ease;
+    }
+
+    .swipe-card:active {
+      cursor: grabbing;
+    }
+
+    /* Flying Card Animation States */
+    .swipe-card.fly-right {
+      transform: translate3d(500px, 100px, 0) rotate(45deg) !important;
+      opacity: 0;
+      transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+      pointer-events: none;
+    }
+
+    .swipe-card.fly-left {
+      transform: translate3d(-500px, 100px, 0) rotate(-45deg) !important;
+      opacity: 0;
+      transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+      pointer-events: none;
+    }
+
+    .swipe-card.snap-back {
+      transform: translate3d(0, 0, 0) rotate(0deg) !important;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Picture / Media inside swipe card */
+    .card-photo-box {
+      width: 100%;
+      height: 65%;
+      position: relative;
+      background-color: #1A1A1D;
+    }
+
+    .card-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Stamp Overlays */
+    .stamp-badge {
+      position: absolute;
+      top: 30px;
+      border: 4px solid transparent;
+      padding: 6px 15px;
+      border-radius: 6px;
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: rotate(-15deg);
+      pointer-events: none;
+      z-index: 100;
+      letter-spacing: 2px;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .stamp-badge.like {
+      right: 30px;
+      border-color: #00F0FF;
+      color: #00F0FF;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+
+    .stamp-badge.nope {
+      left: 30px;
+      border-color: #FF006E;
+      color: #FF006E;
+      transform: rotate(15deg);
+      text-shadow: 0 0 10px rgba(255, 0, 110, 0.4);
+      box-shadow: 0 0 15px rgba(255, 0, 110, 0.2);
+    }
+
+    /* Card Details Bottom Box */
+    .card-info-box {
+      flex: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(180deg, #0A0A0B 0%, #050505 100%);
+    }
+
+    .card-main-meta {
+      position: relative;
+    }
+
+    .card-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .card-name {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .card-age {
+      font-size: 20px;
+      color: #888;
+    }
+
+    .card-occupation {
+      font-size: 13px;
+      color: #00F0FF;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-bio {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.5;
+      margin-top: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Glowing Badge on Card */
+    .card-pct-badge {
+      position: absolute;
+      top: -3px;
+      right: 0;
+      background-color: #000;
+      border: 2px solid #FF006E;
+      color: #FF006E;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.4);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Expandable Compatibility Panel */
+    .compatibility-expansion-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 20px;
+      color: #666;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 20;
+      transition: color 0.2s;
+    }
+
+    .compatibility-expansion-btn:hover {
+      color: #00F0FF;
+    }
+
+    .compatibility-drawer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background-color: rgba(5, 5, 5, 0.98);
+      border-top: 1px solid #1C1C1E;
+      z-index: 15;
+      overflow: hidden;
+      transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .compatibility-drawer.open {
+      height: 250px;
+      padding: 20px 24px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      color: #00F0FF;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .compat-bar-group {
+      margin-bottom: 12px;
+    }
+
+    .compat-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .compat-bar-track {
+      height: 6px;
+      background-color: #111;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .compat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FF006E 0%, #8338EC 100%);
+      width: 0%;
+      transition: width 0.5s ease-out;
+    }
+
+    /* Action Buttons Box */
+    .swipe-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .control-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #0A0A0B;
+      border: 2px solid #1C1C1E;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .control-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .control-btn.btn-pass {
+      border-color: #FF006E;
+      color: #FF006E;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.1);
+    }
+
+    .control-btn.btn-pass:hover {
+      background-color: #FF006E;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+    }
+
+    .control-btn.btn-like {
+      border-color: #00F0FF;
+      color: #00F0FF;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .control-btn.btn-like:hover {
+      background-color: #00F0FF;
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+    }
+
+    .control-btn.btn-info {
+      border-color: #FFD60A;
+      color: #FFD60A;
+    }
+
+    .control-btn.btn-info:hover {
+      background-color: #FFD60A;
+      color: #000;
+      box-shadow: 0 0 15px rgba(255, 214, 10, 0.4);
+    }
+
+    /* Out of candidates layout */
+    .deck-empty-state {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050505;
+      border: 2px dashed #222;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    /* ==========================================================================
+       PANEL 2: PROFILE & SETTINGS
+       ========================================================================== */
+    .profile-panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .profile-panel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card-glow {
+      border: 2px solid #1C1C1E;
+      background-color: #050505;
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .user-avatar-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #00F0FF;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .user-fullname {
+      font-size: 36px;
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+
+    .user-job {
+      color: #888;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .profile-spec-table {
+      border-top: 1px solid #111;
+      padding-top: 20px;
+    }
+
+    .profile-spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #111;
+      font-size: 14px;
+    }
+
+    .profile-spec-label {
+      color: #666;
+    }
+
+    .profile-spec-value {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      border: 2px solid #1C1C1E;
+      background-color: #050505;
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .setting-group {
+      margin-bottom: 25px;
+    }
+
+    .setting-label {
+      display: block;
+      color: #888;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    /* Toggle switches */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #222;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #00F0FF;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* HTML Slider Range Styling */
+    .range-input {
+      width: 100%;
+      height: 6px;
+      background: #222;
+      outline: none;
+      border-radius: 3px;
+      -webkit-appearance: none;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00F0FF;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    .range-info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       PANEL 3: MATCHES & CHATS
+       ========================================================================== */
+    .chats-layout-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 30px;
+      height: 65vh;
+      border: 1px solid #1C1C1E;
+      background-color: #050505;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .chats-layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .chat-window-box {
+        display: none; /* toggled on overlay inside JS */
+      }
+    }
+
+    /* Matches Sidebar List */
+    .matches-sidebar {
+      border-right: 1px solid #1C1C1E;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid #111;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .matches-scroll-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .match-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+      border: 1px solid transparent;
+    }
+
+    .match-preview-item:hover {
+      background-color: #0A0A0B;
+      border-color: #222;
+    }
+
+    .match-preview-item.active {
+      background-color: #0A0A0B;
+      border-color: #00F0FF;
+    }
+
+    .match-preview-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid #333;
+      background-color: #fff;
+    }
+
+    .match-preview-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .match-preview-info {
+      flex: 1;
+    }
+
+    .match-preview-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .match-preview-status {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .match-preview-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF006E;
+    }
+
+    /* Chat Messages Window Box */
+    .chat-window-box {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-header-bar {
+      padding: 20px 24px;
+      border-bottom: 1px solid #1C1C1E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-partner-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-partner-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid #333;
+      background-color: #fff;
+    }
+
+    .chat-partner-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chat-partner-name {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .chat-partner-pct {
+      font-size: 12px;
+      color: #00F0FF;
+      font-weight: 700;
+    }
+
+    /* Chat timeline scroll space */
+    .chat-messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      background-color: #030303;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message-bubble {
+      max-width: 65%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message-bubble.incoming {
+      background-color: #1A1A1D;
+      color: #fff;
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .message-bubble.outgoing {
+      background: linear-gradient(90deg, #FF006E 0%, #8338EC 100%);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    /* Chat inputs footer */
+    .chat-input-bar {
+      padding: 20px 24px;
+      border-top: 1px solid #1C1C1E;
+      display: flex;
+      gap: 15px;
+    }
+
+    .chat-textbox {
+      flex: 1;
+      height: 46px;
+      background-color: #000;
+      border: 1px solid #222;
+      border-radius: 24px;
+      padding: 0 20px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .chat-textbox:focus {
+      outline: none;
+      border-color: #00F0FF;
+    }
+
+    .btn-send-chat {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background-color: #00F0FF;
+      color: #000;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-send-chat:hover {
+      background-color: #00cce6;
+    }
+
+    /* Chat empty state */
+    .chat-empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #555;
+    }
+
+    /* ==========================================================================
+       "IT'S A MATCH!" FULLSCREEN OVERLAY MODAL
+       ========================================================================== */
+    .its-a-match-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .its-a-match-overlay.active {
+      display: flex;
+    }
+
+    .match-title {
+      font-size: 100px;
+      color: #FF006E;
+      text-shadow: 0 0 20px rgba(255, 0, 110, 0.7);
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+
+    .match-subtitle {
+      font-size: 24px;
+      color: #00F0FF;
+      letter-spacing: 2px;
+      margin-bottom: 50px;
+    }
+
+    /* Avatar Venn Circles */
+    .match-avatars-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .match-avatar-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #00F0FF;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+      overflow: hidden;
+      background-color: #fff;
+    }
+
+    .match-avatar-circle.pink-glow {
+      border-color: #FF006E;
+      box-shadow: 0 0 25px rgba(255, 0, 110, 0.5);
+    }
+
+    .match-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .match-heart-badge {
+      font-size: 45px;
+      color: #FF006E;
+      text-shadow: 0 0 15px rgba(255, 0, 110, 0.6);
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+
+    .match-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 300px;
+    }
+
+    .match-btn {
+      height: 52px;
+      border-radius: 26px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .match-btn.chat {
+      background: linear-gradient(90deg, #FF006E 0%, #8338EC 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(131, 56, 236, 0.4);
+    }
+
+    .match-btn.chat:hover {
+      transform: scale(1.03);
+    }
+
+    .match-btn.keep {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #333;
+    }
+
+    .match-btn.keep:hover {
+      border-color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glows -->
+  <div class="neon-glow-dot cyan-glow" style="top: 15%; left: 10%;"></div>
+  <div class="neon-glow-dot pink-glow" style="bottom: 20%; right: 10%;"></div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="bebas-font" style="font-size: 48px; color: #ffffff;">MUMBAI ROOMMATES</div>
+    <div class="header-nav">
+      <a href="/" class="nav-item bebas-font">Home</a>
+    </div>
+    <!-- Profile picture avatar header -->
+    <div style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #00F0FF; overflow:hidden; background-color: #ffffff; cursor: pointer;" onclick="switchTab('profile')">
+      <img id="headerUserAvatar" src="/static/avatar_anjali.png" style="width: 100%; height: 100%; object-fit: cover;" alt="user profile"/>
+    </div>
+  </header>
+
+  <!-- Main Viewports -->
+  <div class="dashboard-viewport">
+    
+    <!-- ========================================================================
+         PANEL 1: SWIPING HOME
+         ======================================================================== -->
+    <div class="panel-section active" id="panel-home">
+      <div class="swipe-view-layout">
+        
+        <!-- Deck Empty State (Always behind deck) -->
+        <div class="card-deck">
+          <div class="deck-empty-state">
+            <h3 class="bebas-font" style="font-size: 38px; color: #FFD60A; margin-bottom: 10px;">NO ONE NEW NEARBY</h3>
+            <p style="color: #666; font-size: 15px;">Try expanding your budget or changing preferred localities in settings!</p>
+          </div>
+          
+          <!-- Cards stack will be rendered here dynamically via JS -->
+          <div id="deckCardsStack"></div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="swipe-controls" id="swipeControls">
+          <button class="control-btn btn-pass" onclick="swipeLeftButton()"><i class="fas fa-times"></i></button>
+          <button class="control-btn btn-info" onclick="toggleCompatibilityPanel()"><i class="fas fa-info"></i></button>
+          <button class="control-btn btn-like" onclick="swipeRightButton()"><i class="fas fa-heart"></i></button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         PANEL 2: USER PROFILE & SETTINGS
+         ======================================================================== -->
+    <div class="panel-section" id="panel-profile">
+      <div class="profile-panel-grid">
+        
+        <!-- User Profile Card -->
+        <div class="profile-card-glow">
+          <div style="text-align: center;">
+            <img class="user-avatar-preview" id="profileUserAvatar" src="/static/avatar_anjali.png" alt="User Avatar"/>
+            <h2 class="bebas-font user-fullname" id="profileUserFullname">Gayatri Kamdar</h2>
+            <div class="user-job" id="profileUserJob">Software Developer</div>
+          </div>
+          
+          <div class="profile-spec-table">
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Username</span>
+              <span class="profile-spec-value" id="profileUserUsername">gayatrik</span>
+            </div>
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Age</span>
+              <span class="profile-spec-value" id="profileUserAge">22</span>
+            </div>
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Gender</span>
+              <span class="profile-spec-value" id="profileUserGender">Female</span>
+            </div>
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Preferred Location</span>
+              <span class="profile-spec-value" id="profileUserLoc">Powai</span>
+            </div>
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Budget</span>
+              <span class="profile-spec-value" id="profileUserBudget">₹15,000–₹20,000</span>
+            </div>
+            <div class="profile-spec-row">
+              <span class="profile-spec-label">Bedtime</span>
+              <span class="profile-spec-value" id="profileUserBedtime">10 PM – 12 AM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings panel -->
+        <div class="settings-panel">
+          <h3 class="bebas-font" style="font-size: 32px; border-bottom: 1px solid #111; padding-bottom: 10px; margin-bottom: 20px;">SEARCH SETTINGS</h3>
+          
+          <div class="setting-group">
+            <span class="setting-label">Max Budget Range</span>
+            <input class="range-input" type="range" min="5000" max="40000" step="2000" value="25000" id="budgetRangeSlider" oninput="updateRangeText(this)"/>
+            <div class="range-info-row">
+              <span>₹5,000</span>
+              <span style="color: #00F0FF; font-weight:700;" id="budgetValueLabel">₹25,000</span>
+              <span>₹40,000</span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <span class="setting-label">Max Search Distance</span>
+            <input class="range-input" type="range" min="1" max="15" step="1" value="8" id="distanceRangeSlider" oninput="updateRangeTextDist(this)"/>
+            <div class="range-info-row">
+              <span>1 km</span>
+              <span style="color: #00F0FF; font-weight:700;" id="distanceValueLabel">8 km</span>
+              <span>15 km</span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <div class="toggle-row">
+              <span style="font-size: 14px; font-weight: 600;">Match only same gender</span>
+              <label class="switch">
+                <input type="checkbox" id="sameGenderCheckbox" checked/>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <span style="font-size: 14px; font-weight: 600;">Enable email alerts</span>
+              <label class="switch">
+                <input type="checkbox" checked/>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-gradient bebas-font" style="height: 48px; font-size: 18px;" onclick="saveSettingsAlert()">SAVE SETTINGS</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         PANEL 3: MATCHES & CHATS
+         ======================================================================== -->
+    <div class="panel-section" id="panel-chats">
+      <div class="chats-layout-grid">
+        
+        <!-- Sidebar matches list -->
+        <div class="matches-sidebar">
+          <div class="sidebar-header bebas-font">MY MATCHES</div>
+          <div class="matches-scroll-list" id="myMatchesList">
+            <!-- Rendered via JS -->
+            <div style="text-align: center; color: #555; padding-top: 50px;">
+              <i class="fas fa-heart-broken" style="font-size: 32px; margin-bottom: 12px;"></i>
+              <p style="font-size: 13px;">No matches yet. Keep swiping!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Conversation box -->
+        <div class="chat-window-box" id="activeChatWindow">
+          <!-- Chat header rendered dynamically -->
+          <div class="chat-header-bar" id="activeChatHeader">
+            <div style="color: #666; font-size: 14px;">Select a match to start chatting</div>
+          </div>
+          
+          <!-- Message history -->
+          <div class="chat-messages-container" id="chatMessagesBox">
+            <div class="chat-empty-state">
+              <i class="far fa-comments" style="font-size: 50px; color: #222; margin-bottom: 15px;"></i>
+              <p>Your conversations will appear here</p>
+            </div>
+          </div>
+          
+          <!-- Input message send -->
+          <div class="chat-input-bar">
+            <input class="chat-textbox" type="text" id="chatMessageInput" placeholder="Type a message..." onkeypress="handleChatEnter(event)"/>
+            <button class="btn-send-chat" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Dock -->
+  <div class="bottom-nav-bar">
+    <button class="nav-tab-btn" id="nav-btn-profile" onclick="switchTab('profile')">
+      <i class="fas fa-user-circle"></i>
+      <span>Profile</span>
+    </button>
+    <button class="nav-tab-btn active" id="nav-btn-home" onclick="switchTab('home')">
+      <i class="fas fa-fire"></i>
+      <span>Swipe</span>
+    </button>
+    <button class="nav-tab-btn" id="nav-btn-chats" onclick="switchTab('chats')">
+      <i class="fas fa-comments"></i>
+      <span>Chats</span>
+    </button>
+  </div>
+
+  <!-- "IT'S A MATCH!" OVERLAY MODAL -->
+  <div class="its-a-match-overlay" id="itsAMatchModal">
+    <h1 class="bebas-font match-title">IT'S A MATCH!</h1>
+    <div class="match-subtitle bebas-font">COMPATIBLE ROOMMATE FOUND</div>
+    
+    <div class="match-avatars-wrap">
+      <!-- User avatar circle -->
+      <div class="match-avatar-circle">
+        <img id="matchMyAvatar" src="/static/avatar_anjali.png" alt="Me"/>
+      </div>
+      <!-- Heart -->
+      <div class="match-heart-badge">❤️</div>
+      <!-- Partner avatar circle -->
+      <div class="match-avatar-circle pink-glow">
+        <img id="matchPartnerAvatar" src="/static/avatar_priya.png" alt="Match Partner"/>
+      </div>
+    </div>
+
+    <div class="match-btn-group">
+      <button class="match-btn chat bebas-font" onclick="closeMatchModal(true)">SEND MESSAGE</button>
+      <button class="match-btn keep bebas-font" onclick="closeMatchModal(false)">KEEP SWIPING</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Controllers -->
+  <script src="/static/swipe_physics.js"></script>
+  <script src="/static/dashboard.js"></script>
+  <script>
+    function updateRangeText(slider) {
+      document.getElementById('budgetValueLabel').textContent = '₹' + parseInt(slider.value).toLocaleString('en-IN');
+    }
+    function updateRangeTextDist(slider) {
+      document.getElementById('distanceValueLabel').textContent = slider.value + ' km';
+    }
+    function saveSettingsAlert() {
+      alert("Settings saved successfully!");
+    }
+  </script>
+</body>
+</html>

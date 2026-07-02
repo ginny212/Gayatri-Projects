@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Data Visualizations - Mumbai Roommate Finder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold text-gradient">
+                <i class="fas fa-chart-bar"></i> Data Visualizations
+            </h1>
+            <p class="lead text-muted">
+                Explore Mumbai roommate compatibility data through interactive maps and charts
+            </p>
+        </div>
+    </div>
+
+    <!-- Generate Visualizations Button -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <button id="generateBtn" class="btn btn-primary btn-lg" onclick="generateVisualizations()">
+                <i class="fas fa-magic"></i> Generate Visualizations
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="row mb-4" style="display: none;">
+        <div class="col-12 text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Generating visualizations...</p>
+        </div>
+    </div>
+
+    <!-- Visualization Sections -->
+    <div id="visualizationContent" style="display: none;">
+        <!-- Geospatial Map Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-custom">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-map-marked-alt"></i> Mumbai Compatibility Map
+                        </h3>
+                        <p class="mb-0">Interactive map showing compatibility scores across Mumbai locations</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="mapContainer" class="text-center">
+                            <p class="text-muted">Map will appear here after generation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Correlation Heatmap Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-custom">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-th"></i> Feature Correlation Heatmap
+                        </h3>
+                        <p class="mb-0">Relationships between different roommate preferences and compatibility factors</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="heatmapContainer" class="text-center">
+                            <p class="text-muted">Heatmap will appear here after generation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Dashboard Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-custom">
+                    <div class="card-header bg-info text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-tachometer-alt"></i> Interactive Dashboard
+                        </h3>
+                        <p class="mb-0">Comprehensive analytics dashboard with multiple chart types</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="dashboardContainer" class="text-center">
+                            <p class="text-muted">Dashboard will appear here after generation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insights Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-lightbulb"></i> Visualization Insights
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-map text-primary"></i> Geospatial Analysis</h5>
+                            <ul class="list-unstyled">
+                                <li>• Location-based compatibility patterns</li>
+                                <li>• Rent distribution across areas</li>
+                                <li>• Hotspots for roommate matching</li>
+                                <li>• Geographic clustering insights</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-chart-line text-success"></i> Correlation Analysis</h5>
+                            <ul class="list-unstyled">
+                                <li>• Feature relationship strength</li>
+                                <li>• Predictive factor identification</li>
+                                <li>• Lifestyle preference patterns</li>
+                                <li>• Budget vs. compatibility trends</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-dashboard text-info"></i> Interactive Dashboard</h5>
+                            <ul class="list-unstyled">
+                                <li>• Multi-dimensional data exploration</li>
+                                <li>• Real-time filtering capabilities</li>
+                                <li>• Comparative analysis tools</li>
+                                <li>• Trend identification features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-primary me-3">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="{{ url_for('profile') }}" class="btn btn-primary">
+                <i class="fas fa-search"></i> Find Matches
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function generateVisualizations() {
+    const generateBtn = document.getElementById('generateBtn');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const visualizationContent = document.getElementById('visualizationContent');
+    
+    // Show loading state
+    generateBtn.disabled = true;
+    generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+    loadingIndicator.style.display = 'block';
+    
+    try {
+        const response = await fetch('/generate_visualizations', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            // Hide loading and show content
+            loadingIndicator.style.display = 'none';
+            visualizationContent.style.display = 'block';
+            
+            // Load visualizations
+            if (result.visualizations.map) {
+                document.getElementById('mapContainer').innerHTML = 
+                    `<iframe src="${result.visualizations.map}" width="100%" height="600" frameborder="0"></iframe>`;
+            }
+            
+            if (result.visualizations.heatmap) {
+                document.getElementById('heatmapContainer').innerHTML = 
+                    `<img src="${result.visualizations.heatmap}" class="img-fluid" alt="Correlation Heatmap">`;
+            }
+            
+            if (result.visualizations.dashboard) {
+                document.getElementById('dashboardContainer').innerHTML = 
+                    `<iframe src="${result.visualizations.dashboard}" width="100%" height="800" frameborder="0"></iframe>`;
+            }
+            
+            // Show success message
+            showAlert('success', 'Visualizations generated successfully!');
+            
+        } else {
+            throw new Error(result.error || 'Failed to generate visualizations');
+        }
+        
+    } catch (error) {
+        console.error('Error generating visualizations:', error);
+        showAlert('danger', 'Error generating visualizations: ' + error.message);
+        loadingIndicator.style.display = 'none';
+    } finally {
+        // Reset button
+        generateBtn.disabled = false;
+        generateBtn.innerHTML = '<i class="fas fa-magic"></i> Generate Visualizations';
+    }
+}
+
+function showAlert(type, message) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    const container = document.querySelector('.container');
+    container.insertBefore(alertDiv, container.firstChild);
+    
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+        alertDiv.remove();
+    }, 5000);
+}
+</script>
+{% endblock %}

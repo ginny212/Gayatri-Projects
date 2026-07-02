@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9ddba0fc96dcbcfe7953337267b9b3cd {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+        <div style='position: fixed; 
+                    bottom: 50px; left: 50px; width: 200px; height: 120px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px'>
+        <h4>Compatibility Legend</h4>
+        <p><i class="fa fa-circle" style="color:#44cc44"></i> 80-100% (Excellent)</p>
+        <p><i class="fa fa-circle" style="color:#88cc00"></i> 60-80% (Good)</p>
+        <p><i class="fa fa-circle" style="color:#ffcc00"></i> 40-60% (Average)</p>
+        <p><i class="fa fa-circle" style="color:#ff8800"></i> 20-40% (Poor)</p>
+        <p><i class="fa fa-circle" style="color:#ff4444"></i> 0-20% (Very Poor)</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_9ddba0fc96dcbcfe7953337267b9b3cd" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9ddba0fc96dcbcfe7953337267b9b3cd = L.map(
+                "map_9ddba0fc96dcbcfe7953337267b9b3cd",
+                {
+                    center: [19.076, 72.8777],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5c225944aef6248bbaf47384c80628fd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5c225944aef6248bbaf47384c80628fd.addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+            var tile_layer_1bdf4fef13b8e4ec5e062e9ebe9ee069 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1bdf4fef13b8e4ec5e062e9ebe9ee069.addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+            var circle_marker_06664fae8fc6206e75205f41693e386d = L.circleMarker(
+                [19.0864, 72.9081],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_15f58b11fb0dcfa7f9a629d28a82c59d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ac8415645b519f24c190d8a342f91a75 = $(`<div id="html_ac8415645b519f24c190d8a342f91a75" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Ghatkopar</h4>                         <p><b>Avg Compatibility:</b> 49.6%</p>                         <p><b>Total Matches:</b> 46</p>                         <p><b>Avg Rent:</b> ₹15,489</p>                         <p><b>Lifestyle Score:</b> 7.0/10</p>                     </div>                     </div>`)[0];
+                popup_15f58b11fb0dcfa7f9a629d28a82c59d.setContent(html_ac8415645b519f24c190d8a342f91a75);
+            
+        
+
+        circle_marker_06664fae8fc6206e75205f41693e386d.bindPopup(popup_15f58b11fb0dcfa7f9a629d28a82c59d)
+        ;
+
+        
+    
+    
+            circle_marker_06664fae8fc6206e75205f41693e386d.bindTooltip(
+                `<div>
+                     Ghatkopar: 49.6% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_353431463f21e33adbd7870fe8732e9d = L.circleMarker(
+                [19.0622, 72.8947],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_f49d0a4ede99e2c1bc98768b834e31a1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b8879ba943b78668d3ca079b4fc0d2b0 = $(`<div id="html_b8879ba943b78668d3ca079b4fc0d2b0" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Chembur</h4>                         <p><b>Avg Compatibility:</b> 48.7%</p>                         <p><b>Total Matches:</b> 38</p>                         <p><b>Avg Rent:</b> ₹19,803</p>                         <p><b>Lifestyle Score:</b> 6.8/10</p>                     </div>                     </div>`)[0];
+                popup_f49d0a4ede99e2c1bc98768b834e31a1.setContent(html_b8879ba943b78668d3ca079b4fc0d2b0);
+            
+        
+
+        circle_marker_353431463f21e33adbd7870fe8732e9d.bindPopup(popup_f49d0a4ede99e2c1bc98768b834e31a1)
+        ;
+
+        
+    
+    
+            circle_marker_353431463f21e33adbd7870fe8732e9d.bindTooltip(
+                `<div>
+                     Chembur: 48.7% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16addd869dac1eadacbf3b8ae394bbe3 = L.circleMarker(
+                [19.1075, 72.9197],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_14b6616257c151f4a4e2565b5c3a022d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8c5b25a2258253cbe9b56ce8b0f09d35 = $(`<div id="html_8c5b25a2258253cbe9b56ce8b0f09d35" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Vikhroli</h4>                         <p><b>Avg Compatibility:</b> 53.2%</p>                         <p><b>Total Matches:</b> 30</p>                         <p><b>Avg Rent:</b> ₹15,833</p>                         <p><b>Lifestyle Score:</b> 6.8/10</p>                     </div>                     </div>`)[0];
+                popup_14b6616257c151f4a4e2565b5c3a022d.setContent(html_8c5b25a2258253cbe9b56ce8b0f09d35);
+            
+        
+
+        circle_marker_16addd869dac1eadacbf3b8ae394bbe3.bindPopup(popup_14b6616257c151f4a4e2565b5c3a022d)
+        ;
+
+        
+    
+    
+            circle_marker_16addd869dac1eadacbf3b8ae394bbe3.bindTooltip(
+                `<div>
+                     Vikhroli: 53.2% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0fd489103a6be0b5d7e85ee71d40b2a = L.circleMarker(
+                [19.0135, 72.8302],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_268df19c97ee2846ed932ecd07181167 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bdc7cb579152515b1e1dfae1d08e204d = $(`<div id="html_bdc7cb579152515b1e1dfae1d08e204d" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Lower Parel</h4>                         <p><b>Avg Compatibility:</b> 54.1%</p>                         <p><b>Total Matches:</b> 43</p>                         <p><b>Avg Rent:</b> ₹19,302</p>                         <p><b>Lifestyle Score:</b> 7.0/10</p>                     </div>                     </div>`)[0];
+                popup_268df19c97ee2846ed932ecd07181167.setContent(html_bdc7cb579152515b1e1dfae1d08e204d);
+            
+        
+
+        circle_marker_b0fd489103a6be0b5d7e85ee71d40b2a.bindPopup(popup_268df19c97ee2846ed932ecd07181167)
+        ;
+
+        
+    
+    
+            circle_marker_b0fd489103a6be0b5d7e85ee71d40b2a.bindTooltip(
+                `<div>
+                     Lower Parel: 54.1% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_935462d3901062e201fb49329f54e716 = L.circleMarker(
+                [18.9067, 72.8147],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_634da337b86c23bf94a73e41c0e2ad8f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a254a6a209159fb08d7fffdaef43817e = $(`<div id="html_a254a6a209159fb08d7fffdaef43817e" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Colaba</h4>                         <p><b>Avg Compatibility:</b> 46.4%</p>                         <p><b>Total Matches:</b> 39</p>                         <p><b>Avg Rent:</b> ₹14,808</p>                         <p><b>Lifestyle Score:</b> 6.5/10</p>                     </div>                     </div>`)[0];
+                popup_634da337b86c23bf94a73e41c0e2ad8f.setContent(html_a254a6a209159fb08d7fffdaef43817e);
+            
+        
+
+        circle_marker_935462d3901062e201fb49329f54e716.bindPopup(popup_634da337b86c23bf94a73e41c0e2ad8f)
+        ;
+
+        
+    
+    
+            circle_marker_935462d3901062e201fb49329f54e716.bindTooltip(
+                `<div>
+                     Colaba: 46.4% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6d825dff47ec6e6091e3034d982eccf = L.circleMarker(
+                [19.2183, 72.9781],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_2bcef947e95c35ff173e1d3b59d4f60c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1bbeb92da80609ef948b660e4524d7fc = $(`<div id="html_1bbeb92da80609ef948b660e4524d7fc" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Thane</h4>                         <p><b>Avg Compatibility:</b> 47.5%</p>                         <p><b>Total Matches:</b> 40</p>                         <p><b>Avg Rent:</b> ₹14,438</p>                         <p><b>Lifestyle Score:</b> 7.3/10</p>                     </div>                     </div>`)[0];
+                popup_2bcef947e95c35ff173e1d3b59d4f60c.setContent(html_1bbeb92da80609ef948b660e4524d7fc);
+            
+        
+
+        circle_marker_b6d825dff47ec6e6091e3034d982eccf.bindPopup(popup_2bcef947e95c35ff173e1d3b59d4f60c)
+        ;
+
+        
+    
+    
+            circle_marker_b6d825dff47ec6e6091e3034d982eccf.bindTooltip(
+                `<div>
+                     Thane: 47.5% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1eee70c9f941aecb7cacc7ccab74d54 = L.circleMarker(
+                [19.2307, 72.8567],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_2c25f53aa6ec3003c20383fb9fd56e1e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2aeaa1f2d59abb43b7fd65675f4a983a = $(`<div id="html_2aeaa1f2d59abb43b7fd65675f4a983a" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Borivali</h4>                         <p><b>Avg Compatibility:</b> 52.6%</p>                         <p><b>Total Matches:</b> 47</p>                         <p><b>Avg Rent:</b> ₹16,223</p>                         <p><b>Lifestyle Score:</b> 7.0/10</p>                     </div>                     </div>`)[0];
+                popup_2c25f53aa6ec3003c20383fb9fd56e1e.setContent(html_2aeaa1f2d59abb43b7fd65675f4a983a);
+            
+        
+
+        circle_marker_c1eee70c9f941aecb7cacc7ccab74d54.bindPopup(popup_2c25f53aa6ec3003c20383fb9fd56e1e)
+        ;
+
+        
+    
+    
+            circle_marker_c1eee70c9f941aecb7cacc7ccab74d54.bindTooltip(
+                `<div>
+                     Borivali: 52.6% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1badbe1ece3ac1f8910274a3ba20e355 = L.circleMarker(
+                [19.0178, 72.8478],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_29008e9c86047b3103984e0a0170ccb8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_68052bb3776dfeb58b11f7f354d113de = $(`<div id="html_68052bb3776dfeb58b11f7f354d113de" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Dadar</h4>                         <p><b>Avg Compatibility:</b> 46.4%</p>                         <p><b>Total Matches:</b> 38</p>                         <p><b>Avg Rent:</b> ₹16,118</p>                         <p><b>Lifestyle Score:</b> 6.7/10</p>                     </div>                     </div>`)[0];
+                popup_29008e9c86047b3103984e0a0170ccb8.setContent(html_68052bb3776dfeb58b11f7f354d113de);
+            
+        
+
+        circle_marker_1badbe1ece3ac1f8910274a3ba20e355.bindPopup(popup_29008e9c86047b3103984e0a0170ccb8)
+        ;
+
+        
+    
+    
+            circle_marker_1badbe1ece3ac1f8910274a3ba20e355.bindTooltip(
+                `<div>
+                     Dadar: 46.4% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b5f2f773a0b3aa5d5d8724b56d2332a = L.circleMarker(
+                [19.0544, 72.8406],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_e913919976600c1ceaaad2c27e0d8be1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9d06df2958c186f6769974b8962b95b6 = $(`<div id="html_9d06df2958c186f6769974b8962b95b6" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Bandra</h4>                         <p><b>Avg Compatibility:</b> 49.7%</p>                         <p><b>Total Matches:</b> 33</p>                         <p><b>Avg Rent:</b> ₹15,606</p>                         <p><b>Lifestyle Score:</b> 7.0/10</p>                     </div>                     </div>`)[0];
+                popup_e913919976600c1ceaaad2c27e0d8be1.setContent(html_9d06df2958c186f6769974b8962b95b6);
+            
+        
+
+        circle_marker_6b5f2f773a0b3aa5d5d8724b56d2332a.bindPopup(popup_e913919976600c1ceaaad2c27e0d8be1)
+        ;
+
+        
+    
+    
+            circle_marker_6b5f2f773a0b3aa5d5d8724b56d2332a.bindTooltip(
+                `<div>
+                     Bandra: 49.7% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8b24ebc38b92018300b2845533c4aa8 = L.circleMarker(
+                [19.0176, 72.8561],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_54539d4b2ab488c050fbd6b850f3e776 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2a94981ac7fe684373b56217bc0693e2 = $(`<div id="html_2a94981ac7fe684373b56217bc0693e2" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Wadala</h4>                         <p><b>Avg Compatibility:</b> 54.9%</p>                         <p><b>Total Matches:</b> 56</p>                         <p><b>Avg Rent:</b> ₹15,625</p>                         <p><b>Lifestyle Score:</b> 6.7/10</p>                     </div>                     </div>`)[0];
+                popup_54539d4b2ab488c050fbd6b850f3e776.setContent(html_2a94981ac7fe684373b56217bc0693e2);
+            
+        
+
+        circle_marker_c8b24ebc38b92018300b2845533c4aa8.bindPopup(popup_54539d4b2ab488c050fbd6b850f3e776)
+        ;
+
+        
+    
+    
+            circle_marker_c8b24ebc38b92018300b2845533c4aa8.bindTooltip(
+                `<div>
+                     Wadala: 54.9% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28a74077085aa8b681fc9e766c1031d3 = L.circleMarker(
+                [19.1136, 72.8697],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_c8ac08705f1c35aef045cd7ab4381bd5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c000ffd3425bbf44073004f66350ef11 = $(`<div id="html_c000ffd3425bbf44073004f66350ef11" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Andheri</h4>                         <p><b>Avg Compatibility:</b> 52.8%</p>                         <p><b>Total Matches:</b> 51</p>                         <p><b>Avg Rent:</b> ₹16,275</p>                         <p><b>Lifestyle Score:</b> 7.1/10</p>                     </div>                     </div>`)[0];
+                popup_c8ac08705f1c35aef045cd7ab4381bd5.setContent(html_c000ffd3425bbf44073004f66350ef11);
+            
+        
+
+        circle_marker_28a74077085aa8b681fc9e766c1031d3.bindPopup(popup_c8ac08705f1c35aef045cd7ab4381bd5)
+        ;
+
+        
+    
+    
+            circle_marker_28a74077085aa8b681fc9e766c1031d3.bindTooltip(
+                `<div>
+                     Andheri: 52.8% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d5a8c4e160f2c207b7fdf50abc2c776 = L.circleMarker(
+                [19.1197, 72.9058],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+        var popup_7f0f812bcdce51b1afcdb2954bc58836 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a403ac49e94968063f8b4acb4a96a12b = $(`<div id="html_a403ac49e94968063f8b4acb4a96a12b" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h4>Powai</h4>                         <p><b>Avg Compatibility:</b> 53.7%</p>                         <p><b>Total Matches:</b> 39</p>                         <p><b>Avg Rent:</b> ₹15,192</p>                         <p><b>Lifestyle Score:</b> 6.9/10</p>                     </div>                     </div>`)[0];
+                popup_7f0f812bcdce51b1afcdb2954bc58836.setContent(html_a403ac49e94968063f8b4acb4a96a12b);
+            
+        
+
+        circle_marker_3d5a8c4e160f2c207b7fdf50abc2c776.bindPopup(popup_7f0f812bcdce51b1afcdb2954bc58836)
+        ;
+
+        
+    
+    
+            circle_marker_3d5a8c4e160f2c207b7fdf50abc2c776.bindTooltip(
+                `<div>
+                     Powai: 53.7% compatibility
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var heat_map_689768e1eb538b3c90fe47a385b26521 = L.heatLayer(
+                [[19.0864, 72.9081, 0.49612501180225227], [19.0622, 72.8947, 0.4867508651181605], [19.1075, 72.9197, 0.5316667198501231], [19.0135, 72.8302, 0.5410762906964028], [18.9067, 72.8147, 0.46412724006731637], [19.2183, 72.9781, 0.4747146459179608], [19.2307, 72.8567, 0.5255541222395836], [19.0178, 72.8478, 0.4639989005235421], [19.0544, 72.8406, 0.4971989747075156], [19.0176, 72.8561, 0.5493160897558059], [19.1136, 72.8697, 0.5279652471093715], [19.1197, 72.9058, 0.5371693714520931]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 15,
+  "gradient": {
+  0.2: "blue",
+  0.4: "cyan",
+  0.6: "lime",
+  0.8: "yellow",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_689768e1eb538b3c90fe47a385b26521.addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+        
+    
+            var layer_control_31587423504466ed587ffed00c1782fa_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_5c225944aef6248bbaf47384c80628fd,
+                    "Satellite" : tile_layer_1bdf4fef13b8e4ec5e062e9ebe9ee069,
+                },
+                overlays :  {
+                    "macro_element_689768e1eb538b3c90fe47a385b26521" : heat_map_689768e1eb538b3c90fe47a385b26521,
+                },
+            };
+            let layer_control_31587423504466ed587ffed00c1782fa = L.control.layers(
+                layer_control_31587423504466ed587ffed00c1782fa_layers.base_layers,
+                layer_control_31587423504466ed587ffed00c1782fa_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_9ddba0fc96dcbcfe7953337267b9b3cd);
+
+        
+</script>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Onboard - Mumbai Roommate Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="/static/style.css" rel="stylesheet"/>
+  <style>
+    *, ::before, ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Noto Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bebas-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* Background Glows */
+    .neon-glow-dot {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .cyan-glow {
+      background-color: #00F0FF;
+      box-shadow: 0 0 35px #00F0FF, 0 0 70px #00F0FF;
+    }
+
+    .pink-glow {
+      background-color: #FF006E;
+      box-shadow: 0 0 35px #FF006E, 0 0 70px #FF006E;
+    }
+
+    /* Header Nav */
+    header {
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #111;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      position: relative;
+      z-index: 100;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-item {
+      color: #888888;
+      font-size: 22px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      position: relative;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: #00F0FF;
+      box-shadow: 0 0 10px #00F0FF;
+    }
+
+    /* Onboard Main Box */
+    .onboard-container {
+      flex: 1;
+      max-width: 800px;
+      width: 90%;
+      margin: 60px auto;
+      background-color: #050505;
+      border: 2px solid #1A1A1A;
+      border-radius: 12px;
+      padding: 40px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    /* Section States */
+    .onboard-section {
+      display: none;
+    }
+
+    .onboard-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Titles */
+    .section-title {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      color: #888;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: #000;
+      border: 1px solid #222;
+      border-radius: 6px;
+      color: #fff;
+      padding: 12px 18px;
+      font-size: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #00F0FF;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    }
+
+    textarea.input-field {
+      height: 100px;
+      resize: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Custom Selection Cards for Slider */
+    .selection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .selection-card {
+      background-color: #0B0B0C;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .selection-card:hover {
+      border-color: #8338EC;
+      transform: translateY(-2px);
+    }
+
+    .selection-card.selected {
+      background-color: #000;
+      border-color: #00F0FF;
+      color: #00F0FF;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Buttons */
+    .btn-gradient {
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(90deg, #FF006E 0%, #8338EC 100%);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, opacity 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn-gradient:hover {
+      transform: scale(1.02);
+      opacity: 0.95;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid #333;
+      color: #888;
+      width: 100%;
+      height: 54px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      color: #fff;
+      border-color: #888;
+    }
+
+    .skip-box {
+      text-align: center;
+      margin-top: 25px;
+      border-top: 1px solid #111;
+      padding-top: 20px;
+    }
+
+    .btn-skip {
+      background: transparent;
+      border: none;
+      color: #666;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+    .btn-skip:hover {
+      color: #FFD60A;
+    }
+
+    /* Custom Permissions Overlay Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .permission-popup {
+      background-color: #0A0A0B;
+      border: 3px solid #00F0FF;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 90%;
+      padding: 35px;
+      text-align: center;
+      animation: modalScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .permission-popup.pink-border {
+      border-color: #FF006E;
+      box-shadow: 0 0 30px rgba(255, 0, 110, 0.4);
+    }
+
+    @keyframes modalScale {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-icon {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .popup-title {
+      font-size: 26px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .popup-desc {
+      color: #aaa;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    .popup-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-popup-allow {
+      flex: 1;
+      height: 48px;
+      border-radius: 6px;
+      border: none;
+      background-color: #00F0FF;
+      color: #000;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+      transition: background-color 0.2s;
+    }
+
+    .btn-popup-allow:hover {
+      background-color: #00cce6;
+    }
+
+    .permission-popup.pink-border .btn-popup-allow {
+      background-color: #FF006E;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+    }
+
+    .permission-popup.pink-border .btn-popup-allow:hover {
+      background-color: #e60063;
+    }
+
+    .btn-popup-deny {
+      flex: 1;
+      height: 48px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background-color: transparent;
+      color: #888;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-popup-deny:hover {
+      border-color: #666;
+      color: #fff;
+    }
+
+    /* Step Indicators */
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #222;
+      transition: background-color 0.2s;
+    }
+
+    .dot.active {
+      background-color: #00F0FF;
+      box-shadow: 0 0 8px #00F0FF;
+    }
+
+    /* Photo Upload Box */
+    .photo-upload-container {
+      border: 2px dashed #333;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 20px;
+    }
+
+    .photo-upload-container:hover {
+      border-color: #00F0FF;
+    }
+
+    .upload-icon {
+      font-size: 40px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid #00F0FF;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      border-top: 1px solid #1A1A1A;
+      padding: 30px;
+      text-align: center;
+      color: #444;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glows -->
+  <div class="neon-glow-dot cyan-glow" style="top: 15%; left: 10%;"></div>
+  <div class="neon-glow-dot pink-glow" style="bottom: 15%; right: 10%;"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="bebas-font" style="font-size: 48px; color: #ffffff;">MUMBAI ROOMMATES</div>
+    <div class="header-nav">
+      <a href="/" class="nav-item bebas-font">Home</a>
+      <a href="/onboard" class="nav-item bebas-font active">Find Roommates</a>
+    </div>
+  </header>
+
+  <!-- Onboard Container -->
+  <div class="onboard-container">
+    <form id="onboardForm" action="/api/register" method="POST" enctype="multipart/form-data">
+      
+      <!-- STEP 1: Registration Credentials -->
+      <div class="onboard-section active" id="section-credentials">
+        <h2 class="bebas-font section-title">CREATE ACCOUNT</h2>
+        
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="input-field" type="text" id="username" name="username" required placeholder="Pick a unique username"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="input-field" type="password" id="password" name="password" required placeholder="Choose a strong password"/>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="fullname">Full Name</label>
+            <input class="input-field" type="text" id="fullname" name="fullname" required placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="age">Age</label>
+            <input class="input-field" type="number" id="age" name="age" required min="18" max="100" placeholder="e.g. 23"/>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="gender">Gender</label>
+            <select class="input-field" id="gender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="occupation">Occupation</label>
+            <input class="input-field" type="text" id="occupation" name="occupation" required placeholder="e.g. Software Engineer"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bio">Bio</label>
+          <textarea class="input-field" id="bio" name="bio" placeholder="Tell potential roommates about yourself..."></textarea>
+        </div>
+
+        <button class="btn-gradient bebas-font" type="button" onclick="triggerPermissions()">CONTINUE</button>
+      </div>
+
+      <!-- STEP 2: Photo Upload -->
+      <div class="onboard-section" id="section-photo">
+        <div class="step-indicator">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        
+        <h2 class="bebas-font section-title">ADD PHOTO</h2>
+        
+        <img class="photo-preview" id="photoPreview" src="" alt="preview"/>
+        
+        <div class="photo-upload-container" onclick="document.getElementById('profilePhoto').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Click to choose profile photo</div>
+          <div style="font-size: 12px; color: #555;">JPG, PNG accepted</div>
+          <input type="file" id="profilePhoto" name="avatar" style="display: none;" accept="image/*" onchange="previewImage(event)"/>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn-back bebas-font" type="button" onclick="prevStep('photo')">BACK</button>
+          <button class="btn-gradient bebas-font" type="button" onclick="nextStep('photo')">CONTINUE</button>
+        </div>
+
+        <div class="skip-box">
+          <button class="btn-skip" type="button" onclick="skipOnboarding('photo')">Skip Onboarding</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Lifestyle Habits -->
+      <div class="onboard-section" id="section-lifestyle">
+        <div class="step-indicator">
+          <div class="dot"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        
+        <h2 class="bebas-font section-title" style="font-size: 48px;">LIFESTYLE QUESTIONS</h2>
+
+        <div class="form-group">
+          <label class="form-label">When do you usually go to bed?</label>
+          <input type="hidden" name="bedtime" id="bedtime_val" value="10 PM – 12 AM"/>
+          <div class="selection-grid">
+            <div class="selection-card" data-val="Before 10 PM" onclick="selectCard(this, 'bedtime')">Before 10 PM</div>
+            <div class="selection-card selected" data-val="10 PM – 12 AM" onclick="selectCard(this, 'bedtime')">10 PM – 12 AM</div>
+            <div class="selection-card" data-val="After 12 AM" onclick="selectCard(this, 'bedtime')">After 12 AM</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How tidy are you in shared areas?</label>
+          <input type="hidden" name="tidiness" id="tidiness_val" value="Somewhat tidy"/>
+          <div class="selection-grid">
+            <div class="selection-card" data-val="Very tidy" onclick="selectCard(this, 'tidiness')">Very Tidy</div>
+            <div class="selection-card selected" data-val="Somewhat tidy" onclick="selectCard(this, 'tidiness')">Somewhat Tidy</div>
+            <div class="selection-card" data-val="Not very tidy" onclick="selectCard(this, 'tidiness')">Not Very Tidy</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How often do you clean?</label>
+          <input type="hidden" name="cleaning_freq" id="cleaning_freq_val" value="Weekly"/>
+          <div class="selection-grid">
+            <div class="selection-card" data-val="Daily" onclick="selectCard(this, 'cleaning_freq')">Daily</div>
+            <div class="selection-card selected" data-val="Weekly" onclick="selectCard(this, 'cleaning_freq')">Weekly</div>
+            <div class="selection-card" data-val="Occasionally" onclick="selectCard(this, 'cleaning_freq')">Occasionally</div>
+          </div>
+        </div>
+
+        <input type="hidden" name="sleep_type" id="sleep_type_val" value="Early riser"/>
+        <input type="hidden" name="living_env" id="living_env_val" value="Quiet"/>
+        <input type="hidden" name="guests" id="guests_val" value="Rarely/Never"/>
+
+        <div class="grid-2">
+          <button class="btn-back bebas-font" type="button" onclick="prevStep('lifestyle')">BACK</button>
+          <button class="btn-gradient bebas-font" type="button" onclick="nextStep('lifestyle')">CONTINUE</button>
+        </div>
+
+        <div class="skip-box">
+          <button class="btn-skip" type="button" onclick="skipOnboarding('lifestyle')">Skip Onboarding</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Personality & Budget -->
+      <div class="onboard-section" id="section-personality">
+        <div class="step-indicator">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+        </div>
+
+        <h2 class="bebas-font section-title" style="font-size: 48px;">PERSONALITY & BUDGET</h2>
+
+        <div class="form-group">
+          <label class="form-label">Are you more Introverted or Extroverted?</label>
+          <input type="hidden" name="intro_extro" id="intro_extro_val" value="Introvert"/>
+          <div class="selection-grid">
+            <div class="selection-card selected" data-val="Introvert" onclick="selectCard(this, 'intro_extro')">Introvert</div>
+            <div class="selection-card" data-val="Extrovert" onclick="selectCard(this, 'intro_extro')">Extrovert</div>
+            <div class="selection-card" data-val="Ambivert" onclick="selectCard(this, 'intro_extro')">Ambivert</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What is your monthly rent budget?</label>
+          <input type="hidden" name="rent_budget" id="rent_budget_val" value="₹10,000–₹15,000"/>
+          <div class="selection-grid">
+            <div class="selection-card" data-val="₹5,000–₹10,000" onclick="selectCard(this, 'rent_budget')">₹5K - 10K</div>
+            <div class="selection-card selected" data-val="₹10,000–₹15,000" onclick="selectCard(this, 'rent_budget')">₹10K - 15K</div>
+            <div class="selection-card" data-val="₹15,000–₹20,000" onclick="selectCard(this, 'rent_budget')">₹15K - 20K</div>
+            <div class="selection-card" data-val="₹20,000–₹30,000" onclick="selectCard(this, 'rent_budget')">₹20K - 30K</div>
+          </div>
+        </div>
+
+        <input type="hidden" name="max_rent_budget" id="max_rent_budget_val" value="₹15,000–₹20,000"/>
+        <input type="hidden" name="social_activity" id="social_activity_val" value="Few times a week"/>
+        <input type="hidden" name="routine_pref" id="routine_pref_val" value="Flexible"/>
+        <input type="hidden" name="conflict_response" id="conflict_response_val" value="Talk it out calmly"/>
+
+        <div class="grid-2">
+          <button class="btn-back bebas-font" type="button" onclick="prevStep('personality')">BACK</button>
+          <button class="btn-gradient bebas-font" type="button" onclick="nextStep('personality')">CONTINUE</button>
+        </div>
+
+        <div class="skip-box">
+          <button class="btn-skip" type="button" onclick="skipOnboarding('personality')">Skip Onboarding</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Location Preference -->
+      <div class="onboard-section" id="section-location">
+        <div class="step-indicator">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot active"></div>
+        </div>
+
+        <h2 class="bebas-font section-title" style="font-size: 48px;">LOCATION & HOBBY</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="preferred_location">Preferred Location in Mumbai</label>
+          <select class="input-field" id="preferred_location" name="preferred_location" required>
+            <option value="Andheri">Andheri</option>
+            <option value="Bandra">Bandra</option>
+            <option value="Powai" selected>Powai</option>
+            <option value="Chembur">Chembur</option>
+            <option value="Dadar">Dadar</option>
+            <option value="Lower Parel">Lower Parel</option>
+            <option value="Thane">Thane</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="hobby">Primary Hobby</label>
+          <select class="input-field" id="hobby" name="hobby" required>
+            <option value="Reading" selected>Reading</option>
+            <option value="Sports/Fitness">Sports/Fitness</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Cooking">Cooking</option>
+            <option value="Art/Music">Art/Music</option>
+          </select>
+        </div>
+
+        <input type="hidden" name="working_status" value="Yes"/>
+
+        <div class="grid-2">
+          <button class="btn-back bebas-font" type="button" onclick="prevStep('location')">BACK</button>
+          <button class="btn-gradient bebas-font" type="submit">FIND MY MATCHES</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- LOCATION PERMISSION MODAL OVERLAY -->
+  <div class="modal-overlay" id="locationModal">
+    <div class="permission-popup">
+      <div class="popup-icon">📍</div>
+      <h3 class="popup-title bebas-font">ALLOW LOCATION ACCESS</h3>
+      <p class="popup-desc">Mumbai Roommate Finder requires location access to match you with compatible roommates in your preferred neighborhoods.</p>
+      <div class="popup-buttons">
+        <button class="btn-popup-deny" type="button" onclick="closePermission('location', false)">Not Now</button>
+        <button class="btn-popup-allow" type="button" onclick="closePermission('location', true)">Allow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION PERMISSION MODAL OVERLAY -->
+  <div class="modal-overlay" id="notificationModal">
+    <div class="permission-popup pink-border">
+      <div class="popup-icon">🔔</div>
+      <h3 class="popup-title bebas-font">ENABLE NOTIFICATIONS</h3>
+      <p class="popup-desc">Allow notifications so you never miss a flatmate request or message from a matched roommate.</p>
+      <div class="popup-buttons">
+        <button class="btn-popup-deny" type="button" onclick="closePermission('notification', false)">Later</button>
+        <button class="btn-popup-allow" type="button" onclick="closePermission('notification', true)">Enable</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 MUMBAI ROOMMATE FINDER - YOUR TRUSTED PLATFORM
+  </footer>
+
+  <script>
+    // Custom questionnaire state variables
+    let permissionsPassed = false;
+
+    function triggerPermissions() {
+      // Form HTML5 Validation check for credentials first
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const fullnameInput = document.getElementById('fullname');
+      const ageInput = document.getElementById('age');
+      const genderInput = document.getElementById('gender');
+      const occupationInput = document.getElementById('occupation');
+
+      if (!usernameInput.checkValidity() || !passwordInput.checkValidity() || 
+          !fullnameInput.checkValidity() || !ageInput.checkValidity() || 
+          !genderInput.checkValidity() || !occupationInput.checkValidity()) {
+        // Trigger native error message bubble
+        document.getElementById('onboardForm').reportValidity();
+        return;
+      }
+
+      if (!permissionsPassed) {
+        document.getElementById('locationModal').classList.add('active');
+      } else {
+        showSection('photo');
+      }
+    }
+
+    function closePermission(type, granted) {
+      if (type === 'location') {
+        document.getElementById('locationModal').classList.remove('active');
+        // Instantly trigger next permission popup
+        document.getElementById('notificationModal').classList.add('active');
+      } else if (type === 'notification') {
+        document.getElementById('notificationModal').classList.remove('active');
+        permissionsPassed = true;
+        // Proceed to photo step
+        showSection('photo');
+      }
+    }
+
+    function showSection(name) {
+      // Hide all onboard sections
+      const sections = document.querySelectorAll('.onboard-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+      
+      // Show requested section
+      const activeSec = document.getElementById(`section-${name}`);
+      if (activeSec) {
+        activeSec.classList.add('active');
+      }
+    }
+
+    function nextStep(current) {
+      if (current === 'photo') {
+        showSection('lifestyle');
+      } else if (current === 'lifestyle') {
+        showSection('personality');
+      } else if (current === 'personality') {
+        showSection('location');
+      }
+    }
+
+    function prevStep(current) {
+      if (current === 'photo') {
+        showSection('credentials');
+      } else if (current === 'lifestyle') {
+        showSection('photo');
+      } else if (current === 'personality') {
+        showSection('lifestyle');
+      } else if (current === 'location') {
+        showSection('personality');
+      }
+    }
+
+    // Skip Onboarding Flow
+    function skipOnboarding(current) {
+      // Fills all hidden fields with default values and forwards directly to submit
+      // Defaults are pre-set in inputs, so we can just submit the form!
+      
+      // Submit form programmatically
+      document.getElementById('onboardForm').submit();
+    }
+
+    // Handles interactive selection card toggle styling
+    function selectCard(cardElement, fieldName) {
+      const parent = cardElement.parentElement;
+      const cards = parent.querySelectorAll('.selection-card');
+      cards.forEach(card => card.classList.remove('selected'));
+      
+      cardElement.classList.add('selected');
+      
+      // Set hidden field input value
+      const val = cardElement.getAttribute('data-val');
+      document.getElementById(`${fieldName}_val`).value = val;
+      
+      // Auto-set complementary secondary field maps
+      if (fieldName === 'sleep_type' && val === 'Early riser') {
+        document.getElementById('sleep_type_val').value = 'Early riser';
+      } else if (fieldName === 'sleep_type' && val === 'Night owl') {
+        document.getElementById('sleep_type_val').value = 'Night owl';
+      }
+    }
+
+    // Handles file upload profile preview image rendering
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        const preview = document.getElementById('photoPreview');
+        preview.src = reader.result;
+        preview.style.display = 'block';
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
+
+</body>
+</html>
